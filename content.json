@@ -1,6 +1,6 @@
 {
- "content_version": 95,
- "created": "2026-11-04 15:02:51",
+ "content_version": 9999,
+ "created": "2026-12-05 19:29:04",
  "files": {
   "data/bank.json": [
    "826331be78db9fe33df2c5bd48a27dda470ff14f4d02f2a6ed3b869b6bc4fe1a",
@@ -1687,8 +1687,8 @@
    3659
   ],
   "static/app.js": [
-   "f175431aab3c103c6553f759f6ef20071a50dc05d81f2eea83fd828d4463f660",
-   301863
+   "705820669da984085e8f8f6f378e2da6f3e7ff5b0a1bea7fdccfd32523a82d92",
+   303066
   ],
   "static/index.html": [
    "a98970557b33ae4e35fa3355d3e5a4ea2ad3475a89505ee658ecda4e93516ce4",
@@ -1703,8 +1703,8 @@
    27524
   ],
   "static/style.css": [
-   "c4a9424b84841b706af0b58fc8869a06eb121301a9c63043a926deacf59ea5c2",
-   92693
+   "6c889166a6c43695b6072e52e616057f6d77ce7981f45fe35d9d68c706e64fa5",
+   93436
   ],
   "static/word.js": [
    "e4d530a6b84480e9bd40a0e87b7f04a20c0454aaea5386dea09f79d6dd2b98a5",
@@ -1718,7 +1718,7 @@
  "force_min": 0,
  "min_android_version": "1.4.0",
  "min_app_version": "1.4.0",
- "notes": "书面表达：选项印在图里的几组，把选项文字也录进题库，错题单独再出、背题、问答显示时不再只写",
+ "notes": "最后一版：各位同学大家好！随着本次考试顺利落幕，智学题库也迎来了它的阶段性终点。现正式发布最后一版（9999版），如无特殊情况，智学题库后续将不再进行常规更新与维护。感谢这段时间以来每一位同学的支持、陪伴与包容，很荣幸智学题库能帮助大家一起走过这段备考时光。愿各位在接下来的学习与生活中万事顺意、身体健康！咱们来日方长，祝大家未来可期，前程似锦，我们更高处见！——chen_pi",
  "py_shell_api": 1,
- "tag": "content-95"
+ "tag": "content-9999"
 }

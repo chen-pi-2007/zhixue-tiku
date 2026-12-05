@@ -1225,3 +1225,12 @@ mark.hl-3 { --hlc: var(--hl-3); }
 /* 完形：选好的词从上面落进原文的空里 */
 .blank.fx-drop { animation: fx-drop .16s ease-out; }
 @keyframes fx-drop { from { opacity: .35; transform: translateY(-3px); } to { opacity: 1; transform: none; } }
+
+/* 停更公告（第 9999 版） */
+.farewell { position: relative; margin-bottom: 14px; padding: 16px 44px 14px 18px; line-height: 1.75; border-left: 3px solid var(--green); }
+.farewell p { margin: 0 0 6px; }
+.farewell p:first-child { font-weight: 600; }
+.farewell-sign { text-align: right; color: var(--ink-2); margin: 4px 0 0 !important; }
+.farewell-x { position: absolute; top: 8px; right: 10px; width: 28px; height: 28px; border: 0; border-radius: 6px; background: none; color: var(--ink-3); font-size: 20px; line-height: 1; cursor: pointer; }
+.farewell-x:hover { background: var(--layer-2); color: var(--ink); }
+.web-login .farewell { max-width: 820px; width: 100%; margin: 16px auto 0; box-sizing: border-box; padding-right: 18px; }

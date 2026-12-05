@@ -619,6 +619,7 @@ async function viewHome() {
     '<div class="home">' +
       '<section class="home-main">' +
         (unfinished ? '<div class="notice">有一场模拟考还没交卷：' + esc(unfinished.exam.title) + ' <a href="#/exam/run">继续作答</a></div>' : '') +
+        (store.get(FAREWELL_KEY) ? '' : farewellBox(true)) +
         groups.map(tagRow).join('') +
         '<div class="group-tabs">' + [['', '全部']].concat(groups.map(g => [g, GROUP_NAME[g]])).map(g =>
           '<button class="group-tab' + (h.group === g[0] ? ' on' : '') + '" data-g="' + g[0] + '">' + g[1] + '</button>').join('') +
@@ -4952,6 +4953,18 @@ function applyTheme(pref) {
    网页版必须登录（用户：不然记录容易丢——浏览器缓存一清就没了）。账号就是电脑 / 手机「账号同步」用的那个，
    做题记录存在服务器上，三边互通。没登录只显示登录页；退出登录时清掉这台浏览器里的记录（可能是别人的电脑）。 */
 const WEB_EYE = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+// 停更公告（第 9999 版，学测考完；措辞是 chen_pi 定的）：首页顶上一条，点 × 收起后不再出现；网页版登录页也显示
+const FAREWELL_KEY = 'zx.farewell.9999';
+const FAREWELL = ['各位同学大家好：',
+  '随着本次考试顺利落幕，智学题库也迎来了它的阶段性终点。现正式发布最后一版（9999版），如无特殊情况，智学题库后续将不再进行常规更新与维护。',
+  '感谢这段时间以来每一位同学的支持、陪伴与包容，很荣幸智学题库能帮助大家一起走过这段备考时光。',
+  '愿各位在接下来的学习与生活中万事顺意、身体健康！咱们来日方长，祝大家未来可期，前程似锦，我们更高处见！'];
+function farewellBox(closable) {
+  return '<div class="card farewell" id="farewell">' +
+    (closable ? '<button class="farewell-x" title="收起" aria-label="收起" onclick="store.set(FAREWELL_KEY, 1); this.parentNode.remove()">×</button>' : '') +
+    FAREWELL.map(p => '<p>' + esc(p) + '</p>').join('') + '<p class="farewell-sign">——chen_pi</p></div>';
+}
+
 async function webGate() {
   let sy = null;
   app.innerHTML = '<div class="empty">正在打开…</div>';
@@ -4984,7 +4997,7 @@ async function webGate() {
         '<button type="submit" class="btn wl-btn" id="web-login-btn">登录</button>' +
         '<div class="wl-tip">账号找管理员要。在学校机房、别人的电脑上用完记得到「设置」里退出登录。</div>' +
       '</form>' +
-    '</div>' +
+    '</div>' + farewellBox(false) +
     '<div class="wl-foot">作者 十三、chen_pi</div></div>';
   const go = () => syncLogin();
   $('#web-login-btn').addEventListener('click', go);
